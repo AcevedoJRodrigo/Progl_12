@@ -2,6 +2,8 @@ import java.time.LocalDateTime;
 
 public class Turno {
   private static int contador = 0;
+  public static final int MAX_TURNOS_DIARIOS = 5;
+
   private int id;
   private LocalDateTime fechaHora;
   private EstadoTurno estado;
@@ -25,6 +27,10 @@ public class Turno {
   public void setMascota(Mascota mascota) { this.mascota = mascota; }
   public Servicio getServicio() { return servicio; }
   public void setServicio(Servicio servicio) { this.servicio = servicio; }
+
+  public boolean esTurnoActivo() {
+    return estado == EstadoTurno.PROGRAMADO;
+  }
 
   public void mostrarDatos() {
     System.out.println(this);

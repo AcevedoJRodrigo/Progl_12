@@ -24,6 +24,14 @@ public class Servicio {
   public double getPrecio() { return precio; }
   public void setPrecio(double precio) { this.precio = precio; }
 
+  public static double calcularPrecioConIVA(Servicio s) {
+    return s.precio * 1.21;
+  }
+
+  public boolean esServicioLargo() {
+    return duracionMinutos > 60;
+  }
+
   public void mostrarDatos() {
     System.out.println(this);
   }
